@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boutique Digital Service</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.12),
+        0 0 25px rgba(0,180,255,0.15); /* léger néon bleu */
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    animation: slide 15s infinite ease-in-out;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.75) blur(1px);
+}
+
+@keyframes slide {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-100%); }
+    66% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+.slider-title {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    text-shadow:
+        0 5px 15px rgba(0,0,0,0.45),
+        0 0 12px rgba(0,180,255,0.4); /* léger halo */
+}
+
+/* TITRES */
+.section-title {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    text-shadow: 0 0 8px rgba(0,180,255,0.18); /* petit effet néon soft */
+}
+
+/* PRODUITS */
+.catalogue {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 35px;
+    padding: 30px;
+}
+
+.book-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.12),
+        0 0 18px rgba(0,180,255,0.12); /* glow léger */
+    border: 1px solid rgba(0,180,255,0.05);
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all 1s ease;
+}
+
+.book-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.book-card.reverse {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.05);
+}
+
+.book-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.18),
+        0 0 22px rgba(0,180,255,0.18);
+}
+
+.book-cover {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.book-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* BOUTON OR */
+.gold-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 14px 0;
+    background: linear-gradient(135deg, #d4af37, #fceabb);
+    color: #000;
+    font-weight: 800;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow:
+        0 6px 20px rgba(212,175,55,0.4),
+        0 0 10px rgba(255,220,120,0.3);
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 12px 40px rgba(212,175,55,0.7),
+        0 0 16px rgba(255,230,150,0.5);
+}
+
+/* FAQ */
+.faq-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 60px;
+    font-weight: 700;
+    color: #000;
+    text-shadow: 0 0 8px rgba(0,180,255,0.18);
+}
+
+.faq-section {
+    padding: 20px;
+}
+
+.faq-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow:
+        0 6px 20px rgba(0,0,0,0.1),
+        0 0 12px rgba(0,180,255,0.12);
+}
+
+.faq-question {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.faq-answer {
+    font-size: 1rem;
+    color: #444;
+}
+
+/* Texte confiance (tableau de mise en confiance — identique au tien) */
+.motivation-box {
+    margin: 40px 20px;
+    padding: 25px;
+    background: #f7f7f7;
+    border-left: 6px solid #000;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.motivation-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.motivation-sub {
+    font-size: 1rem;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slides">
+        <div class="slide" style="background-image:url('https://i.imgur.com/x1vXQj3.jpg');"></div>
+        <div class="slide" style="background-image:url('https://i.imgur.com/ycSOfNj.jpg');"></div>
+        <div class="slide" style="background-image:url('https://i.imgur.com/Ix6L7Gk.jpg');"></div>
+    </div>
+    <div class="slider-title">Boutique Digital Service</div>
+</div>
+
+<h2 class="section-title">Nos Livres Digitaux</h2>
+
+<div class="catalogue">
+  
+    <!-- PRODUIT 1 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/VY4gCR3d/C61086-F6-3913-462-A-AD3-C-D1-D0333881-D9.png" class="book-cover">
+        <h3 class="book-title">LE SECRET AU QUOTIDIEN – 5,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_e5qe6g/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 2 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/WjvWZZW/23-F93010-763-C-47-C4-8-E9-B-95-F613-B5-E231.png" class="book-cover">
+        <h3 class="book-title">LE GUIDE TIKTOK – 9,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_u3a1ql/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 3 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/TzYC0Gy/F4-F49665-A2-AE-4122-8614-576943-F5-AA28.png" class="book-cover">
+        <h3 class="book-title">JE VEUX ME LANCER EN BUSINESS – 9,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_gafh8m/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 4 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/cnfWZ8y/F0058168-171-A-47-EA-8083-308-A80-C28-C3-A.png" class="book-cover">
+        <h3 class="book-title">HISTOIRE MONDIALE DES RICHES – 1,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_quu2n3/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 5 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/2zH4Yh5/264744-A6-0-BE4-4-B88-8-EFE-812-C41173-AE1.png" class="book-cover">
+        <h3 class="book-title">LE SEXE POUR LES NULS – 5,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_urwi66/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 6 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/S4kSts0s/C7-A0-D200-715-A-4263-95-FB-69-FBB1-AC5-A0-E.png" class="book-cover">
+        <h3 class="book-title">COMPRENDRE SPINOZA – 5,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_iyplh1/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 7 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/MkPkV5zn/AA6-D2-CE6-EFC8-4-DAE-A645-33-BB13613315.png" class="book-cover">
+        <h3 class="book-title">LES TYPES DE PERSONNALITÉ – 9,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_9fuwjg/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 8 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/WwmL9zf/DF62-AE11-C47-C-4-DDD-8999-6813345-CEF84.png" class="book-cover">
+        <h3 class="book-title">JOHN C. MAXWELL – 2,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_po62kn/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 9 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/HThWdzbP/03169175-50-C2-49-E8-BB41-F16046-B7-C0-CA.png" class="book-cover">
+        <h3 class="book-title">LE GUIDE ULTIME IA – 9,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_1jx94v/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+    <!-- PRODUIT 10 -->
+    <div class="book-card">
+        <img src="https://i.ibb.co/Hfpw5nqT/8850-A768-E045-4-A78-9-F27-2093-D64-CE1-BE.png" class="book-cover">
+        <h3 class="book-title">E-MARKETING & E-COMMERCE – 5,99€</h3>
+        <a href="https://zjkypzkg.mychariow.shop/prd_yi4lpt/checkout" class="gold-btn">Acheter Maintenant</a>
+    </div>
+
+</div> <!-- END catalogue -->
+
+<!-- ───────── FAQ ───────── -->
+<h2 class="faq-title">FAQ – Questions Fréquentes</h2>
+
+<div class="faq-section">
+
+    <div class="faq-item">
+        <div class="faq-question">Comment vais-je recevoir mon livre digital ?</div>
+        <div class="faq-answer">
+            Dès que votre paiement est validé, vous recevez automatiquement votre livre en PDF par email ou via un lien de téléchargement instantané.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Puis-je ouvrir les fichiers sur mon téléphone ?</div>
+        <div class="faq-answer">
+            Oui ! Tous les fichiers sont compatibles iPhone, Android, tablette et ordinateur.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Quels sont les moyens de paiement ?</div>
+        <div class="faq-answer">
+            Mobile Money, Carte bancaire, PayPal, Chariow Pay (selon disponibilité).
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Si je ne reçois rien ?</div>
+        <div class="faq-answer">
+            Nous renvoyons immédiatement le fichier, sans frais supplémentaires.
+        </div>
+    </div>
+
+</div>
+
+<!-- ───────── TABLEAU DE MISE EN CONFIANCE (identique) ───────── -->
+<div class="motivation-box">
+    <div class="motivation-text">
+        « Investir dans la connaissance, c’est prendre de l’avance sur la vie. »
+    </div>
+    <div class="motivation-sub">
+        Chaque livre que vous achetez vous rapproche d’une nouvelle compétence, d’une nouvelle vision
+        et d’une meilleure version de vous-même.
+    </div>
+</div>
+
+<!-- ───────── JS ANIMATION PRODUITS ───────── -->
+<script>
+/* Animations des produits */
+const cards = document.querySelectorAll('.book-card');
+let lastScroll = 0;
+
+function handleScroll() {
+    let currentScroll = window.pageYOffset;
+
+    cards.forEach((card, index) => {
+        const cardPos = card.getBoundingClientRect().top;
+
+        if (currentScroll > lastScroll) {
+            if (cardPos < window.innerHeight - 80) {
+                card.style.transitionDelay = (index * 0.08) + "s";
+                card.classList.add("visible");
+                card.classList.remove("reverse");
+            }
+        } else {
+            if (cardPos > 0 && cardPos < window.innerHeight - 40) {
+                card.style.transitionDelay = (index * 0.08) + "s";
+                card.classList.add("reverse");
+                card.classList.remove("visible");
+            }
+        }
+    });
+
+    lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+}
+
+window.addEventListener('scroll', handleScroll);
+window.addEventListener('load', handleScroll);
+</script>
+
+</body>
+</html>
